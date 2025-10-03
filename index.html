@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Doçuras da Vila — Vitrine</title>
+  <style>
+    :root{--bg:#fff8f0;--accent:#d35400;--card:#ffffff;--muted:#6b6b6b}
+    *{box-sizing:border-box}
+    body{font-family:Inter, system-ui, -apple-system, 'Segoe UI', Roboto, 'Helvetica Neue', Arial; margin:0; background:linear-gradient(180deg,#fff8f0 0%, #fff 100%); color:#2b2b2b}
+    header{display:flex;align-items:center;justify-content:space-between;padding:18px 28px;background:rgba(255,255,255,0.6);backdrop-filter:blur(4px);position:sticky;top:0;z-index:20}
+    .brand{display:flex;gap:12px;align-items:center}
+    .logo{width:56px;height:56px;border-radius:12px;overflow:hidden;flex:0 0 56px;box-shadow:0 6px 18px rgba(211,84,0,0.12)}
+    .logo img{width:100%;height:100%;object-fit:cover}
+    .brand h1{font-size:18px;margin:0}
+    nav a{margin-left:18px;text-decoration:none;color:var(--muted);font-weight:600}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;padding:48px 6%;}
+    .hero-left h2{font-size:36px;margin:0 0 12px}
+    .hero-left p{margin:0 0 20px;color:var(--muted)}
+    .cta{background:var(--accent);color:#fff;padding:12px 18px;border-radius:12px;text-decoration:none;font-weight:700;display:inline-block}
+    .hero-right{border-radius:18px;overflow:hidden;box-shadow:0 20px 60px rgba(0,0,0,0.08)}
+    .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:20px;padding:28px 6% 60px}
+    .card{background:var(--card);border-radius:14px;overflow:hidden;box-shadow:0 8px 30px rgba(0,0,0,0.06);transition:transform .18s}
+    .card:hover{transform:translateY(-6px)}
+    .card img{width:100%;height:160px;object-fit:cover;display:block}
+    .card-body{padding:12px 14px}
+    .card-body h3{margin:0;font-size:18px}
+    .price{font-weight:800;color:var(--accent);margin-top:8px}
+    .add{margin-top:12px;padding:8px 10px;border-radius:10px;border:none;background:#f6f6f6;cursor:pointer}
+    footer{padding:28px 6%;border-top:1px solid rgba(0,0,0,0.04);display:flex;justify-content:space-between;align-items:center}
+    .footer-links{display:flex;gap:14px}
+    /* responsive */
+    @media (max-width:900px){.hero{grid-template-columns:1fr;gap:18px;padding:28px 6%}.hero-right{height:220px}.logo{width:48px;height:48px}.hero-left h2{font-size:28px}}
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">
+      <div class="logo"><img src="https://images.unsplash.com/photo-1604908177522-9f9f6b5f5f8a?q=80&w=800&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="logo"></div>
+      <div>
+        <h1>Doçuras da Vila</h1>
+        <div style="font-size:12px;color:var(--muted)">Doces artesanais & entrega local</div>
+      </div>
+    </div>
+    <nav>
+      <a href="#produtos">Produtos</a>
+      <a href="#sobre">Sobre</a>
+      <a href="#contato">Contato</a>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <div class="hero-left">
+      <h2>Os melhores doces caseiros, direto para você</h2>
+      <p>Brigadeiros, bolos, tortas e doces tradicionais preparados com ingredientes selecionados. Faça sua encomenda para eventos, presentear ou simplesmente adoçar o dia.</p>
+      <a class="cta" href="#produtos">Ver produtos</a>
+    </div>
+    <div class="hero-right">
+      <img src="https://images.unsplash.com/photo-1551024709-8f23befc6c2f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="doces" style="width:100%;height:100%;object-fit:cover;display:block">
+    </div>
+  </section>
+
+  <section id="produtos" class="grid">
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1604152135912-04a1c6a36f5b?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Brigadeiro gourmet">
+      <div class="card-body">
+        <h3>Brigadeiro Gourmet</h3>
+        <div style="font-size:13px;color:var(--muted)">Caixa com 12 unidades — sabores variados</div>
+        <div class="price">R$ 45,00</div>
+        <button class="add" onclick="addToCart('Brigadeiro Gourmet',45)">Adicionar ao pedido</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1589712236606-8a6f2e6be7a9?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Bolo caseiro">
+      <div class="card-body">
+        <h3>Bolo de Chocolate</h3>
+        <div style="font-size:13px;color:var(--muted)">Bolo 20cm — serve 8 pessoas</div>
+        <div class="price">R$ 65,00</div>
+        <button class="add" onclick="addToCart('Bolo de Chocolate',65)">Adicionar ao pedido</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1551022376-5f9e6a3b2d46?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Torta de limão">
+      <div class="card-body">
+        <h3>Torta de Limão</h3>
+        <div style="font-size:13px;color:var(--muted)">Sabor equilibrado e massa crocante</div>
+        <div class="price">R$ 58,00</div>
+        <button class="add" onclick="addToCart('Torta de Limão',58)">Adicionar ao pedido</button>
+      </div>
+    </article>
+
+    <article class="card">
+      <img src="https://images.unsplash.com/photo-1551218808-94e220e084d2?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="Docinhos variados">
+      <div class="card-body">
+        <h3>Caixa Sortida</h3>
+        <div style="font-size:13px;color:var(--muted)">10 doces sortidos — ótimo para presentear</div>
+        <div class="price">R$ 39,00</div>
+        <button class="add" onclick="addToCart('Caixa Sortida',39)">Adicionar ao pedido</button>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    <div>
+      <strong>Doçuras da Vila</strong>
+      <div style="font-size:13px;color:var(--muted)">Entregas locais — (11) 9xxxx-xxxx</div>
+    </div>
+    <div class="footer-links">
+      <a href="#">Facebook</a>
+      <a href="#">Instagram</a>
+      <a href="#contato">Faça sua encomenda</a>
+    </div>
+  </footer>
+
+  <section id="contato" style="padding:28px 6%">
+    <h3>Contato & Encomendas</h3>
+    <p style="color:var(--muted)">Preencha abaixo ou envie um WhatsApp para (11) 9xxxx-xxxx</p>
+    <form style="max-width:680px;display:grid;gap:10px">
+      <input placeholder="Seu nome" required style="padding:10px;border-radius:8px;border:1px solid #eee">
+      <input placeholder="Telefone ou WhatsApp" required style="padding:10px;border-radius:8px;border:1px solid #eee">
+      <textarea placeholder="Mensagem / detalhe da encomenda" rows="4" style="padding:10px;border-radius:8px;border:1px solid #eee"></textarea>
+      <button type="button" onclick="fakeSubmit()" style="width:160px;padding:10px;border-radius:10px;border:none;background:var(--accent);color:#fff;font-weight:700">Enviar</button>
+    </form>
+  </section>
+
+  <script>
+    const cart = [];
+    function addToCart(name,price){
+      cart.push({name,price});
+      alert(name + ' adicionado ao pedido — total: R$ ' + cart.reduce((s,i)=>s+i.price,0).toFixed(2));
+    }
+    function fakeSubmit(){
+      alert('Obrigado! Sua mensagem foi enviada — responderemos em breve (exemplo)');
+    }
+  </script>
+</body>
+</html>s
